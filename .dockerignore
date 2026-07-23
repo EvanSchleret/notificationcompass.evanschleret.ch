@@ -1,0 +1,8 @@
+.nuxt
+.git
+.output
+.idea
+node_modules
+.env
+.env.*
+.gemini-clipboard

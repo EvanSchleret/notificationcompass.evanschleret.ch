@@ -71,5 +71,9 @@ export default defineNuxtConfig({
         ]
     },
 
-    mcp: { name: 'notificationcompass', version: '1.0.0' }
+    mcp: { name: 'notificationcompass', version: '1.0.0' },
+
+    nitro: {
+        preset: 'bun'
+    }
 })

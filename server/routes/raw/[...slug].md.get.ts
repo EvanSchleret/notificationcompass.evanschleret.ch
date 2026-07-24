@@ -3,23 +3,23 @@ import { withLeadingSlash } from 'ufo'
 import { stringify } from 'minimark/stringify'
 
 export default eventHandler(async (event) => {
-  const slug = getRouterParams(event)['slug.md']
-  if (!slug?.endsWith('.md')) {
-    throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-  }
+    const slug = getRouterParams(event)['slug.md']
+    if (!slug?.endsWith('.md')) {
+        throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+    }
 
-  const path = withLeadingSlash(slug.replace('.md', ''))
-  const queryEvent = event as Parameters<typeof queryCollection>[0]
-  const page = await queryCollection(queryEvent, 'docs').path(path).first()
-  if (!page) {
-    throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-  }
+    const path = withLeadingSlash(slug.replace('.md', ''))
+    const queryEvent = event as Parameters<typeof queryCollection>[0]
+    const page = await queryCollection(queryEvent, 'docs').path(path).first()
+    if (!page) {
+        throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+    }
 
-  if (page.body.value[0]?.[0] !== 'h1') {
-    page.body.value.unshift(['blockquote', {}, page.description])
-    page.body.value.unshift(['h1', {}, page.title])
-  }
+    if (page.body.value[0]?.[0] !== 'h1') {
+        page.body.value.unshift(['blockquote', {}, page.description])
+        page.body.value.unshift(['h1', {}, page.title])
+    }
 
-  setHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
-  return stringify({ ...page.body, type: 'minimark' }, { format: 'markdown/html' })
+    setHeader(event, 'Content-Type', 'text/markdown; charset=utf-8')
+    return stringify({ ...page.body, type: 'minimark' }, { format: 'markdown/html' })
 })

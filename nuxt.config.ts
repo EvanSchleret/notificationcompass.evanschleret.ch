@@ -6,13 +6,15 @@ export default defineNuxtConfig({
         '@nuxt/content',
         'nuxt-og-image',
         'nuxt-llms',
-        '@nuxtjs/mcp-toolkit',
-        '@vercel/analytics'
+        '@nuxtjs/mcp-toolkit'
     ],
 
     css: ['~/assets/css/main.css'],
 
     content: {
+        experimental: {
+            sqliteConnector: 'bun'
+        },
         build: {
             markdown: {
                 toc: { searchDepth: 1 },
@@ -48,7 +50,11 @@ export default defineNuxtConfig({
 
     experimental: { asyncContext: true },
 
-    compatibilityDate: '2024-07-11',
+    compatibilityDate: '2025-07-15',
+
+    nitro: {
+        preset: 'bun'
+    },
 
     eslint: { config: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' } } },
 
@@ -71,9 +77,5 @@ export default defineNuxtConfig({
         ]
     },
 
-    mcp: { name: 'notificationcompass', version: '1.0.0' },
-
-    nitro: {
-        preset: 'bun'
-    }
+    mcp: { name: 'notificationcompass', version: '1.0.0' }
 })

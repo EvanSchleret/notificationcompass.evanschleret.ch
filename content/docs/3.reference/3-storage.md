@@ -18,3 +18,20 @@ The unique index prevents duplicate values for the same recipient, notification,
 The Eloquent store rejects unsaved models because their identity is not stable enough for preference persistence.
 ::
 
+## Context preference store
+
+`EloquentNotificationContextPreferenceStore` stores policies that belong to a context rather than a notifiable. Its table contains `context_key`, `notification_key`, `channel`, and `enabled`, with a unique index across those fields.
+
+```php [app/Actions/SetContextNotificationPolicy.php]
+use NotificationCompass\Contracts\MutableNotificationContextPreferenceStore;
+use NotificationCompass\ValueObjects\NotificationContext;
+
+app(MutableNotificationContextPreferenceStore::class)->set(
+    new NotificationContext('team', $teamId),
+    'incident.created',
+    'mail',
+    false,
+);
+```
+
+The default table is `notification_context_preferences`. Change `notificationcompass.context_table` before migrating when the application uses another table name. Bind `MutableNotificationContextPreferenceStore` to replace the Eloquent implementation.

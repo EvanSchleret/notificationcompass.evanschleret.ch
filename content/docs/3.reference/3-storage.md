@@ -35,3 +35,18 @@ app(MutableNotificationContextPreferenceStore::class)->set(
 ```
 
 The default table is `notificationcompass_context_preferences`. Change `notificationcompass.context_table` before migrating when the application uses another table name. Bind `MutableNotificationContextPreferenceStore` to replace the Eloquent implementation.
+
+## Resolved preference cache
+
+The resolved preference cache is enabled by default. Configure it when preference decisions are evaluated frequently during notification delivery:
+
+```php [config/notificationcompass.php]
+'cache' => [
+    'enabled' => true,
+    'store' => null,
+    'ttl' => 300,
+    'prefix' => 'notificationcompass:preferences',
+],
+```
+
+The cache is backend-agnostic and uses the Laravel cache repository selected by `cache.store`. When `cache.store` is `null`, Laravel's `cache.default` store is used. Preference writes invalidate the relevant notifiable or context version, so stale resolved decisions are not reused after a policy change.

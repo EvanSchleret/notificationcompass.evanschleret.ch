@@ -26,7 +26,10 @@ The Eloquent store rejects unsaved models because their identity is not stable e
 use NotificationCompass\Managers\NotificationContextPreferenceManager;
 use NotificationCompass\ValueObjects\NotificationContext;
 
+$administrator = auth()->user();
+
 app(NotificationContextPreferenceManager::class)->disable(
+    $administrator,
     new NotificationContext('team', $teamId),
     'incident.created',
     'mail',

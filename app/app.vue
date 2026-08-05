@@ -12,10 +12,10 @@ provide('navigation', navigation)
     <UApp>
         <NuxtLoadingIndicator />
         <UBanner
-            id="notificationcompass-development"
+            id="notificationcompass-v1"
             color="primary"
             icon="i-lucide-lightbulb"
-            title="NotificationCompass is under development. The public API may change before the first stable release."
+            title="NotificationCompass v1.x is stable. See the roadmap for planned improvements."
             :actions="[{ label: 'View the roadmap', to: '/docs/open-source/roadmap', trailingIcon: 'i-lucide-arrow-right' }]"
             close
         />

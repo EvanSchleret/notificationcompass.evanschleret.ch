@@ -20,17 +20,16 @@ The Eloquent store rejects unsaved models because their identity is not stable e
 
 ## Context preference store
 
-`EloquentNotificationContextPreferenceStore` stores policies that belong to a context rather than a notifiable. Its table contains `context_key`, `notification_key`, `channel`, `enabled`, and `mode`, with a unique index across the context, notification, and channel fields.
+`EloquentNotificationContextPreferenceStore` stores policies that belong to a context rather than a notifiable. Its table contains `context_key`, `notification_key`, `channel`, `enabled`, and `mode`, with a unique index across the context, notification, and channel fields. Use `NotificationContextPreferenceManager` for application-level policy operations; the store remains the persistence abstraction behind that manager.
 
 ```php [app/Actions/SetContextNotificationPolicy.php]
-use NotificationCompass\Contracts\MutableNotificationContextPreferenceStore;
+use NotificationCompass\Managers\NotificationContextPreferenceManager;
 use NotificationCompass\ValueObjects\NotificationContext;
 
-app(MutableNotificationContextPreferenceStore::class)->set(
+app(NotificationContextPreferenceManager::class)->disable(
     new NotificationContext('team', $teamId),
     'incident.created',
     'mail',
-    false,
 );
 ```
 

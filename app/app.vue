@@ -16,6 +16,7 @@ provide('navigation', navigation)
             color="primary"
             icon="i-lucide-lightbulb"
             title="NotificationCompass is under development. The public API may change before the first stable release."
+            :actions="[{ label: 'View the roadmap', to: '/docs/open-source/roadmap', trailingIcon: 'i-lucide-arrow-right' }]"
             close
         />
         <AppHeader />

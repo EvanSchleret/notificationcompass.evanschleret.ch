@@ -4,7 +4,7 @@ Give users clear notification preferences across channels and business contexts 
 
 [View the source repository on GitHub](https://github.com/EvanSchleret/notificationcompass.evanschleret.ch).
 
-> NotificationCompass is under development. The public API may change before the first stable release.
+> NotificationCompass v2 supports Laravel 12 and 13. See the [release notes](https://github.com/EvanSchleret/NotificationCompass/releases) for upgrade details.
 
 ## Documentation
 

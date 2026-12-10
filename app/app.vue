@@ -12,11 +12,11 @@ provide('navigation', navigation)
     <UApp>
         <NuxtLoadingIndicator />
         <UBanner
-            id="notificationcompass-v1"
+            id="notificationcompass-v2"
             color="primary"
             icon="i-lucide-lightbulb"
-            title="NotificationCompass v1.x is stable. See the roadmap for planned improvements."
-            :actions="[{ label: 'View the roadmap', to: '/docs/open-source/roadmap', trailingIcon: 'i-lucide-arrow-right' }]"
+            title="NotificationCompass v2.0 is available with Laravel 13 support."
+            :actions="[{ label: 'View release notes', to: '/docs/open-source/releases', trailingIcon: 'i-lucide-arrow-right' }]"
             close
         />
         <AppHeader />

@@ -53,7 +53,8 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
 
     nitro: {
-        preset: 'bun'
+        preset: 'bun',
+        externals: { inline: ['minimark'] }
     },
 
     eslint: { config: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' } } },

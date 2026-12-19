@@ -1,0 +1,16 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224">
+  <path fill="#352b40" d="M0 0h360v224H0z"/>
+  <g transform="rotate(7 180 112)" stroke="#291e30" stroke-width="3" stroke-linejoin="round">
+    <rect x="104" y="68" width="152" height="69" rx="9" fill="#c25750"/>
+    <g style="transform:translate(calc(0px * var(--artwork-motion, 0)),calc(-14px * var(--artwork-motion, 0)))">
+      <path d="M126 96V26h108v70z" fill="#ffe8c6"/>
+      <path d="M140 42h77m-77 12h50m-50 12h63" stroke-width="5"/>
+    </g>
+    <path d="M91 79h178" stroke="#ee9473" stroke-width="8" stroke-linecap="round"/>
+    <path fill="#9c3846" d="M85 169v12l10 10h170l10-10v-12z"/>
+    <path fill="#ec8265" d="M104 93h152l19 76-7 8H92l-7-8z"/>
+    <path fill="#523344" d="M116 108h128l13 53H103z"/>
+    <path stroke="#ffe5bb" stroke-dasharray="9 7" stroke-width="8" d="M121 119h120m-124 14h128"/>
+    <path stroke="#ebb65c" stroke-width="8" d="M144 149h72" style="transform:translate(calc(0px * var(--artwork-motion, 0)),calc(4px * var(--artwork-motion, 0)))"/>
+  </g>
+</svg>

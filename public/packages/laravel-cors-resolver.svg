@@ -1,0 +1,15 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224">
+  <path fill="#edc599" d="M0 0h360v224H0z"/>
+  <g stroke="#412339" stroke-width="3" stroke-linejoin="round">
+    <g style="transform:translate(calc(-12px * var(--artwork-motion, 0)),calc(0px * var(--artwork-motion, 0)))">
+      <path fill="#b94a50" d="M82 62l70-29 13 6v116l-70 29-13-6z"/>
+      <path fill="#f0896a" d="M82 62l70-29v116l-70 29z"/>
+    </g>
+    <g style="transform:translate(calc(12px * var(--artwork-motion, 0)),calc(0px * var(--artwork-motion, 0)))">
+      <path fill="#476474" d="M195 69l70-29 13 6v116l-70 29-13-6z"/>
+      <path fill="#a2bdbb" d="M195 69l70-29v116l-70 29z"/>
+    </g>
+    <path fill="#fff3d8" d="M114 84l113-47v-15l31 10-31 36V54L114 101zM244 139l-112 47v15l-31-10 31-36v14l112-47z" style="transform:translate(calc(28px * var(--artwork-motion, 0)),calc(-11px * var(--artwork-motion, 0)))"/>
+    <path d="M101 128l62-26m33 18 61-25" stroke-width="5"/>
+  </g>
+</svg>

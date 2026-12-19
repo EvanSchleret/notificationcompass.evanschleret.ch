@@ -1,0 +1,14 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224">
+  <path fill="#e2a1a0" d="M0 0h360v224H0z"/>
+  <g transform="rotate(-12 180 112)" stroke="#3c2335" stroke-width="3">
+    <rect x="80" y="59" width="184" height="126" rx="15" fill="#9b3c53"/>
+    <rect x="88" y="51" width="184" height="126" rx="15" fill="#dc695a"/>
+    <rect x="96" y="43" width="184" height="126" rx="15" fill="#fff0de"/>
+    <circle cx="148" cy="89" r="22" fill="#f2b967"/>
+    <path fill="#ad4259" d="M112 143q6-28 36-28t36 28z"/>
+    <path stroke-width="7" d="M198 83h58m-58 16h43m-43 16h29"/>
+    <circle cx="257" cy="153" r="27" fill="none" style="transform:scale(calc(1 + .45 * var(--artwork-motion, 0)));transform-origin:257px 153px;opacity:calc(1 - var(--artwork-motion, 0))"/>
+    <circle cx="257" cy="153" r="27" fill="#8bbaa1"/>
+    <circle cx="257" cy="153" r="10" fill="#254641" style="transform:scale(calc(1 + .5 * var(--artwork-motion, 0)));transform-origin:257px 153px"/>
+  </g>
+</svg>

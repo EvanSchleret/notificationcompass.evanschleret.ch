@@ -1,38 +1,29 @@
-# NotificationCompass
+# NotificationCompass documentation
 
-Give users clear notification preferences across channels and business contexts while keeping Laravel's native notification system intact.
+This Nuxt site documents [NotificationCompass](https://github.com/EvanSchleret/NotificationCompass) v2.0.0 at [notificationcompass.evanschleret.ch](https://notificationcompass.evanschleret.ch).
 
-[View the source repository on GitHub](https://github.com/EvanSchleret/notificationcompass.evanschleret.ch).
+## Preview and verify
 
-> NotificationCompass v2 supports Laravel 12 and 13. See the [release notes](https://github.com/EvanSchleret/NotificationCompass/releases) for upgrade details.
-
-## Documentation
-
-Read the [documentation](https://notificationcompass.evanschleret.ch/docs/getting-started) for installation, concepts, common tasks, reference material, and AI/MCP integration.
-
-## Development
-
-This repository contains the Nuxt documentation site.
+Use Bun and a recent Node.js version with native SQLite support.
 
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run dev
 ```
 
-Run the linter with:
+Run the following in a second terminal. Substitute the port printed by Nuxt.
 
 ```bash
 bun run lint
+bun run typecheck
+bun run check:docs http://localhost:3000
+git diff --check
 ```
 
-## Contributing
+## Maintain the site
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and pull request expectations. Please review the [Code of Conduct](CODE_OF_CONDUCT.md) before participating.
+Keep project identity, repositories, install commands and homepage shortcuts in docs.config.ts. Edit content/index.md for the introduction and content/docs for guides. Preserve the public paths when reordering files. The MCP resources also reference the landing page and integration checklist by filename.
 
-## Security
+Check the published Composer version against its Git tag. Follow AGENTS.md and the local skills under .agents/skills. Exercise the digest guide with a disposable database and log mailer. Verify search, raw Markdown, /llms.txt, MCP and the GitHub release timeline.
 
-See [SECURITY.md](SECURITY.md) for responsible disclosure instructions.
-
-## License
-
-NotificationCompass is available under the [MIT License](LICENSE).
+SITE_URL overrides the canonical origin. GITHUB_TOKEN is optional and server-only. Keep local values in .env.

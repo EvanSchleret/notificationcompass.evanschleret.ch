@@ -1,0 +1,19 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224">
+  <g>
+    <path fill="#c5d2d4" d="M0 0h360v224H0z" />
+    <g transform="rotate(13 180 112)" stroke="#223644" stroke-width="3" stroke-linejoin="round">
+      <path transform="translate(6 -5)" fill="#768f9d" d="M77 79h176v112H77z" />
+      <path transform="translate(12 -10)" fill="#768f9d" d="M77 79h176v112H77z" />
+      <path transform="translate(18 -15)" fill="#768f9d" d="M77 79h176v112H77z" />
+      <path transform="translate(24 -20)" fill="#768f9d" d="M77 79h176v112H77z" />
+      <path transform="translate(30 -25)" fill="#768f9d" d="M77 79h176v112H77z" />
+      <path fill="#fff0de" d="M107 54h176v112H107z" />
+      <g style="transform:translateY(calc(-32px * var(--artwork-motion, 0)))"><rect x="123" y="59" width="144" height="88" rx="6" fill="#fff0de"/><path d="M137 76h65m-65 13h105"/></g>
+      <path fill="#f08a6a" d="M107 55l88 68 88-68v111H107z" />
+    <g style="transform:scaleY(calc(1 - 1.52 * var(--artwork-motion, 0)));transform-origin:195px 54px">
+        <path fill="#fff0de" d="m107 54 88 73 88-73z" />
+        <circle cx="195" cy="120" r="13" fill="#922b48" />
+    </g>
+    </g>
+  </g>
+</svg>

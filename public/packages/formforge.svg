@@ -1,0 +1,19 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224">
+  <g>
+    <path fill="#79243f" d="M0 0h360v224H0z" />
+    <g transform="rotate(-14 180 112)" stroke="#79243f" stroke-width="3">
+      <rect x="85" y="56" width="144" height="140" rx="10" fill="#ee896d" style="transform:translate(calc(-10px * var(--artwork-motion, 0)),calc(5px * var(--artwork-motion, 0)))"/>
+      <rect x="92" y="51" width="144" height="140" rx="10" fill="#ee896d" style="transform:translate(calc(-8px * var(--artwork-motion, 0)),calc(4px * var(--artwork-motion, 0)))"/>
+      <rect x="99" y="46" width="144" height="140" rx="10" fill="#ee896d" style="transform:translate(calc(-6px * var(--artwork-motion, 0)),calc(3px * var(--artwork-motion, 0)))"/>
+      <rect x="106" y="41" width="144" height="140" rx="10" fill="#ee896d" style="transform:translate(calc(-4px * var(--artwork-motion, 0)),calc(2px * var(--artwork-motion, 0)))"/>
+      <rect x="113" y="36" width="144" height="140" rx="10" fill="#ee896d" style="transform:translate(calc(-2px * var(--artwork-motion, 0)),calc(1px * var(--artwork-motion, 0)))"/>
+      <rect x="120" y="31" width="144" height="140" rx="10" fill="#ee896d" style="transform:translate(calc(0px * var(--artwork-motion, 0)),calc(0px * var(--artwork-motion, 0)))"/>
+      <rect x="120" y="31" width="144" height="140" rx="10" fill="#fff0de" />
+      <path stroke-width="7" d="M140 55h62M140 108h38" />
+      <rect x="140" y="68" width="103" height="20" rx="4" fill="none" />
+      <path d="M148 78h48" stroke-width="5" style="transform:scaleX(var(--artwork-motion, 0));transform-origin:148px 78px"/>
+      <rect x="140" y="122" width="103" height="28" rx="5" fill="#79243f" />
+      <path fill="none" stroke="#fff0de" d="m186 135 5 5 8-9" style="transform:scale(calc(1 + .5 * var(--artwork-motion, 0)));transform-origin:193px 135px"/>
+    </g>
+  </g>
+</svg>

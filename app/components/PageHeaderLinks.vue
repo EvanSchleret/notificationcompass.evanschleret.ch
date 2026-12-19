@@ -1,22 +1,89 @@
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
+import { withoutTrailingSlash } from 'ufo'
 
 const route = useRoute()
 const toast = useToast()
 const { copy, copied } = useClipboard()
-const rawPath = computed(() => `/raw${route.path}.md`)
-async function copyPage(): Promise<void> {
+const site = useSiteConfig()
+
+const rawPath = computed(() => route.path === '/' ? '/raw/index.md' : `/raw${route.path}.md`)
+const siteUrl = computed(() => {
+    if (import.meta.dev && import.meta.client) return window.location.origin
+    const base = typeof site.url === 'string' && site.url.length > 0
+        ? site.url
+        : (import.meta.client ? window.location.origin : '')
+    return withoutTrailingSlash(base)
+})
+const mdPath = computed(() => `${siteUrl.value}${rawPath.value}`)
+
+const items = computed(() => [
+    {
+        label: 'Copy Markdown link',
+        icon: 'i-lucide-link',
+        onSelect() {
+            copy(mdPath.value)
+            toast.add({
+                title: 'Copied to clipboard',
+                icon: 'i-lucide-check-circle'
+            })
+        }
+    },
+    {
+        label: 'View as Markdown',
+        icon: 'i-lucide-file-text',
+        target: '_blank',
+        to: rawPath.value
+    },
+    {
+        label: 'Open in ChatGPT',
+        icon: 'i-lucide-sparkles',
+        target: '_blank',
+        to: `https://chatgpt.com/?hints=search&q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`
+    },
+    {
+        label: 'Open in Claude',
+        icon: 'i-lucide-message-square',
+        target: '_blank',
+        to: `https://claude.ai/new?q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`
+    }
+])
+
+async function copyPage() {
     copy(await $fetch<string>(rawPath.value))
-    toast.add({ title: 'Copied to clipboard', icon: 'i-lucide-check-circle' })
 }
 </script>
 
 <template>
-    <UButton
-        label="Copy page"
-        :icon="copied ? 'i-lucide-copy-check' : 'i-lucide-copy'"
-        color="neutral"
-        variant="outline"
-        @click="copyPage"
-    />
+    <UFieldGroup>
+        <UButton
+            label="Copy page"
+            :icon="copied ? 'i-lucide-copy-check' : 'i-lucide-copy'"
+            color="neutral"
+            variant="outline"
+            :ui="{
+                leadingIcon: [copied ? 'text-primary' : 'text-neutral', 'size-3.5']
+            }"
+            @click="copyPage"
+        />
+        <UDropdownMenu
+            :items="items"
+            :content="{
+                align: 'end',
+                side: 'bottom',
+                sideOffset: 8
+            }"
+            :ui="{
+                content: 'w-48'
+            }"
+        >
+            <UButton
+                icon="i-lucide-chevron-down"
+                size="sm"
+                color="neutral"
+                variant="outline"
+                aria-label="Open copy actions menu"
+            />
+        </UDropdownMenu>
+    </UFieldGroup>
 </template>

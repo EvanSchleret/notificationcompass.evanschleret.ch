@@ -1,6 +1,6 @@
-import { queryCollection } from '@nuxt/content/server'
 import { withLeadingSlash } from 'ufo'
 import { stringify } from 'minimark/stringify'
+import { queryCollection } from '@nuxt/content/server'
 
 export default eventHandler(async (event) => {
     const slug = getRouterParams(event)['slug.md']
@@ -9,6 +9,7 @@ export default eventHandler(async (event) => {
     }
 
     const path = withLeadingSlash(slug.replace('.md', ''))
+
     const queryEvent = event as Parameters<typeof queryCollection>[0]
     const page = await queryCollection(queryEvent, 'docs').path(path).first()
     if (!page) {

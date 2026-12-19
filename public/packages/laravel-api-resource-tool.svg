@@ -1,0 +1,13 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" stroke="#372336" stroke-width="3" stroke-linejoin="round">
+  <path fill="#b0c7c4" stroke="none" d="M0 0h360v224H0z"/>
+  <g transform="rotate(-10 180 112)">
+    <rect x="89" y="54" width="159" height="135" rx="12" fill="#507178" style="transform:translate(calc(-14px * var(--artwork-motion, 0)),calc(9px * var(--artwork-motion, 0)))"/>
+    <rect x="98" y="46" width="159" height="135" rx="12" fill="#e48a69" style="transform:translate(calc(-7px * var(--artwork-motion, 0)),calc(5px * var(--artwork-motion, 0)))"/>
+    <rect x="107" y="38" width="159" height="135" rx="12" fill="#fff1d9"/>
+    <path fill="#f6bc68" d="M107 68V50q0-12 12-12h135q12 0 12 12v18z"/>
+    <path stroke-width="6" stroke-linecap="round" d="M121 53h.1m11 0h.1m11 0h.1"/>
+    <path fill="none" stroke="#822946" stroke-width="7" d="M153 86q-14 0-14 11v11q0 12-12 12 12 0 12 12v11q0 11 14 11m67-68q14 0 14 11v11q0 12 12 12-12 0-12 12v11q0 11-14 11"/>
+    <path stroke-width="6" d="M162 102h48m-48 17h29m-29 17h39"/>
+  </g>
+  <path fill="#e77d5e" d="M224 127h72l-29 34v22l-14 7v-29z" style="transform:translate(calc(-20px * var(--artwork-motion, 0)),calc(-13px * var(--artwork-motion, 0)))"/>
+</svg>

@@ -17,6 +17,7 @@ interface ReleaseTimelineItem {
     icon: string
 }
 
+const { docs } = useAppConfig()
 const { data: releases, status, error } = await useFetch<GithubRelease[]>('/api/github-releases')
 
 const items = computed<ReleaseTimelineItem[]>(() => (releases.value ?? []).map(release => ({
@@ -48,8 +49,28 @@ const items = computed<ReleaseTimelineItem[]>(() => (releases.value ?? []).map(r
         variant="subtle"
         icon="i-lucide-circle-alert"
         title="GitHub releases could not be loaded."
-        description="Open the project repository to read the latest release information."
-    />
+    >
+        <template #description>
+            <ul>
+                <li
+                    v-for="repository in docs.repositories"
+                    :key="repository"
+                >
+                    <ULink
+                        :to="'https://github.com/' + repository + '/releases'"
+                        target="_blank"
+                        class="underline"
+                    >
+                        Browse releases for {{ repository }} on GitHub
+                    </ULink>
+                </li>
+            </ul>
+        </template>
+    </UAlert>
+
+    <p v-else-if="!items.length">
+        No published releases yet.
+    </p>
 
     <UTimeline
         v-else

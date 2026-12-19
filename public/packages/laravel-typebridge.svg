@@ -1,0 +1,31 @@
+<svg id="artwork" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224">
+  <g>
+    <path fill="#f2b76f" d="M0 0h360v224H0z" />
+    <g fill="none" stroke-width="8">
+    <g style="transform:translate(calc(16px * var(--artwork-motion, 0)),calc(-14px * var(--artwork-motion, 0)))">
+        <path transform="translate(5 -4)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(10 -8)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(15 -12)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(20 -16)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(25 -20)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(30 -24)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(35 -28)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(40 -32)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(45 -36)" stroke="#902e40" d="m126 93-56 56 56 56" />
+        <path transform="translate(50 -40)" stroke="#902e40" d="m126 93-56 56 56 56" />
+    </g>
+    <g style="transform:translate(calc(-16px * var(--artwork-motion, 0)),calc(14px * var(--artwork-motion, 0)))">
+        <path transform="translate(-5 4)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-10 8)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-15 12)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-20 16)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-25 20)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-30 24)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-35 28)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-40 32)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-45 36)" stroke="#402532" d="m234 19 56 56-56 56" />
+        <path transform="translate(-50 40)" stroke="#402532" d="m234 19 56 56-56 56" />
+    </g>
+    </g>
+  </g>
+</svg>

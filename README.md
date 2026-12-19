@@ -1,6 +1,6 @@
 # NotificationCompass documentation
 
-This Nuxt site documents [NotificationCompass](https://github.com/EvanSchleret/NotificationCompass) v2.0.0 at [notificationcompass.evanschleret.ch](https://notificationcompass.evanschleret.ch).
+This Nuxt site documents [NotificationCompass](https://github.com/EvanSchleret/NotificationCompass) v2.1.0 at [notificationcompass.evanschleret.ch](https://notificationcompass.evanschleret.ch).
 
 ## Preview and verify
 

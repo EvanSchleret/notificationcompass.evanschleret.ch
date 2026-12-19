@@ -1,35 +1,16 @@
-FROM oven/bun:1.3.14-alpine AS build-base
-
+FROM oven/bun:1.4-alpine AS build
 WORKDIR /app
-RUN apk add --no-cache g++ make python3 git curl
-
-# Install
-FROM build-base AS install
-
-RUN mkdir -p /temp
-
-COPY --link package.json bun.lock /temp/
-RUN cd /temp && bun install
-
-# Build
-FROM install AS prerelease
-
-COPY --from=install /temp/node_modules node_modules
 COPY . .
-
+RUN bun install --frozen-lockfile
 RUN bun run build
 
-# Production
-FROM oven/bun:1.3.14-alpine AS release
+FROM oven/bun:1.4-alpine AS runtime
 WORKDIR /app
-
-COPY --chown=bun:bun --from=install /temp/node_modules node_modules
-COPY --chown=bun:bun --from=prerelease /app/.output /app/.output/
-
+RUN chown bun:bun /app
+ENV NODE_ENV=production \
+    NITRO_HOST=0.0.0.0 \
+    NITRO_PORT=3000
+COPY --from=build --chown=bun:bun /app/.output ./.output
 USER bun
-
-ENV NODE_ENV=production
-
 EXPOSE 3000
-
 CMD ["bun", "run", ".output/server/index.mjs"]

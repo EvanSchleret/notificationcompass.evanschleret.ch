@@ -6,3 +6,6 @@ node_modules
 .env
 .env.*
 .gemini-clipboard
+.data
+contents.sqlite*
+**/.DS_Store

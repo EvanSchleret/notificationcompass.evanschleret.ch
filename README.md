@@ -27,3 +27,14 @@ Keep project identity, repositories, install commands and homepage shortcuts in 
 Check the published Composer version against its Git tag. Follow AGENTS.md and the local skills under .agents/skills. Exercise the digest guide with a disposable database and log mailer. Verify search, raw Markdown, /llms.txt, MCP and the GitHub release timeline.
 
 SITE_URL overrides the canonical origin. GITHUB_TOKEN is optional and server-only. Keep local values in .env.
+
+## Run the production container
+
+From the repository root, create the release image and start it locally.
+
+```bash
+docker build -t notificationcompass-docs .
+docker run --rm -p 127.0.0.1:3000:3000 notificationcompass-docs
+```
+
+Open http://localhost:3000/docs/getting-started. The runtime uses Bun on port 3000 and contains only the Nitro output from the build stage. Set `NITRO_HOST` or `NITRO_PORT` at runtime to change the listener. Adjust the container port mapping accordingly. Nuxt Content creates its SQLite database in the writable application directory on first use.
